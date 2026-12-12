@@ -2,10 +2,10 @@
 export const site = {
   name: '2048Coach',
   brandHtml: '2048<span>Coach</span>', // 支持 HTML
-  domain: 'https://2048coach.pages.dev', // 上线后改成真实域名，sitemap/canonical 都用它
+  domain: 'https://2048-coach.pages.dev', // 上线后改成真实域名，sitemap/canonical 都用它
   locale: 'en',
   defaultGame: '2048', // 首页默认嵌哪个游戏（对应 src/data/games.ts 的 slug）
-  email: 'hello@2048coach.com',
+  email: 'zhaoshaolong101@gmail.com',
   tagline: 'Play free games, and actually get good at them.',
   nav: [
     { label: 'Play', href: '/play' },
