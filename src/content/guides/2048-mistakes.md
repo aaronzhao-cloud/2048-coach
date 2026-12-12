@@ -55,4 +55,4 @@ order: 3
 - Am I using two directions, or did I sneak in a third?
 - How many empty squares do I have left?
 
-Four questions, about two seconds. Players who do this consistently reach 1024 far more often than players who do not. If you want the theory behind it, read [the corner method](/guide/2048-strategy-corner-method).
+Four questions, about two seconds. Players who do this consistently reach 1024 far more often than players who do not. If you want the theory behind it, read [the corner method](/guide/2048-strategy-corner-method/).

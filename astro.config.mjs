@@ -6,7 +6,7 @@ import { site } from './src/config/site';
 // https://astro.build/config
 export default defineConfig({
   site: site.domain,
-  trailingSlash: 'ignore',
+  trailingSlash: 'always',
   build: { inlineStylesheets: 'auto' },
   integrations: [
     sitemap({

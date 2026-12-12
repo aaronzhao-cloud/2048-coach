@@ -43,4 +43,4 @@ Mostly yes, with one caveat: some versions of the game offer undo, and with unli
 
 ## What to aim for next
 
-If you are under 10,000, the fix is structural, not tactical — read [the corner method](/guide/2048-strategy-corner-method). If you are consistently above 20,000, your remaining gains come from spotting dead boards earlier; see [the five mistakes](/guide/2048-mistakes).
+If you are under 10,000, the fix is structural, not tactical — read [the corner method](/guide/2048-strategy-corner-method/). If you are consistently above 20,000, your remaining gains come from spotting dead boards earlier; see [the five mistakes](/guide/2048-mistakes/).

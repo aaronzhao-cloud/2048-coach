@@ -51,4 +51,4 @@ That ceiling is also why board size matters: on a 5×5 board you start from 2<su
 
 ## What to do with this
 
-Use the table as a target list rather than a curiosity. If you are sitting at 8,000 points, you have built a 512 and you are within reach of 1024 — the remaining gap is usually one repeated mistake, not a lack of knowledge. [The five mistakes](/guide/2048-mistakes) covers what those are.
+Use the table as a target list rather than a curiosity. If you are sitting at 8,000 points, you have built a 512 and you are within reach of 1024 — the remaining gap is usually one repeated mistake, not a lack of knowledge. [The five mistakes](/guide/2048-mistakes/) covers what those are.

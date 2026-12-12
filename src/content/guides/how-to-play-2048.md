@@ -40,7 +40,7 @@ New players slide up, down, left and right freely. Experienced players use two d
 
 ### 2. They chase the biggest tile
 
-The instinct is to merge the big numbers as fast as possible. In practice the opposite works better: keep the big tile parked in a corner and spend your moves building up small tiles next to it. See [the corner method](/guide/2048-strategy-corner-method).
+The instinct is to merge the big numbers as fast as possible. In practice the opposite works better: keep the big tile parked in a corner and spend your moves building up small tiles next to it. See [the corner method](/guide/2048-strategy-corner-method/).
 
 ### 3. They do not notice the board is already lost
 
@@ -48,4 +48,4 @@ A board can be doomed while still half empty — if your big tile is stranded in
 
 ## Next step
 
-Play one round with the rules in mind, then read [the corner method](/guide/2048-strategy-corner-method). That is where the scores actually start moving.
+Play one round with the rules in mind, then read [the corner method](/guide/2048-strategy-corner-method/). That is where the scores actually start moving.

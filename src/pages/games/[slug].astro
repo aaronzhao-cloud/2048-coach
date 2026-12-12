@@ -46,7 +46,7 @@ const others = liveGames.filter((g) => g.slug !== game.slug);
       <ul class="card-list">
         {guides.map((e) => (
           <li>
-            <a class="title" href={`/guide/${e.id}`}>{e.data.heading}</a>
+            <a class="title" href={`/guide/${e.id}/`}>{e.data.heading}</a>
             <p>{e.data.description}</p>
           </li>
         ))}

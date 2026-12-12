@@ -66,4 +66,4 @@ Rare, but it happens: a bad build ships an asset path that no longer exists, and
 
 Note three things before asking anyone for help: the browser and version, whether it fails in a private window, and whether it fails on mobile data. Those three answers separate a local problem from a site problem every time, and they are exactly what a maintainer needs to reproduce it.
 
-Once it loads, the rest is strategy — start with [how to play](/guide/how-to-play-2048), then [the corner method](/guide/2048-strategy-corner-method).
+Once it loads, the rest is strategy — start with [how to play](/guide/how-to-play-2048/), then [the corner method](/guide/2048-strategy-corner-method/).

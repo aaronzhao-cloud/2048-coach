@@ -42,4 +42,4 @@ A solver can tell you the best move from the current position. It cannot fix a p
 
 ## Try it yourself
 
-Play a round with only the two heuristics in mind — empty squares and descending order. Then compare it to how you normally play. Most people find they were losing to impatience, not to the game. More on the structure in [the corner method](/guide/2048-strategy-corner-method).
+Play a round with only the two heuristics in mind — empty squares and descending order. Then compare it to how you normally play. Most people find they were losing to impatience, not to the game. More on the structure in [the corner method](/guide/2048-strategy-corner-method/).

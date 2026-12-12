@@ -49,4 +49,4 @@ That is it. Players who run this checklist consistently score two to four times 
 
 ## Where to go next
 
-If your runs still end before 1024, the structure is the problem — read [the corner method](/guide/2048-strategy-corner-method). If they end past 1024 but never reach 4096, read [the five mistakes](/guide/2048-mistakes) and check which one you repeat.
+If your runs still end before 1024, the structure is the problem — read [the corner method](/guide/2048-strategy-corner-method/). If they end past 1024 but never reach 4096, read [the five mistakes](/guide/2048-mistakes/) and check which one you repeat.

@@ -54,4 +54,4 @@ Players who do this improve noticeably within a week, because the list of ways t
 
 ## Related reading
 
-[The five mistakes](/guide/2048-mistakes) covers the causes worth tracking, and [the corner method](/guide/2048-strategy-corner-method) covers the structure a healthy board should have.
+[The five mistakes](/guide/2048-mistakes/) covers the causes worth tracking, and [the corner method](/guide/2048-strategy-corner-method/) covers the structure a healthy board should have.

@@ -25,8 +25,8 @@ const siblings = (await getCollection('guides', ({ data }) => !data.draft && dat
 >
   <article>
     <p class="crumb">
-      <a href="/guide">Guides</a>
-      {game && <> / <a href={`/games/${game.slug}`}>{game.title}</a></>}
+      <a href="/guide/">Guides</a>
+      {game && <> / <a href={`/games/${game.slug}/`}>{game.title}</a></>}
     </p>
     <h1>{entry.data.heading}</h1>
     <p class="lead">{entry.data.intro}</p>
@@ -42,7 +42,7 @@ const siblings = (await getCollection('guides', ({ data }) => !data.draft && dat
 
     {game && (
       <p style="margin-top:32px;">
-        <a class="btn" href={`/games/${game.slug}`}>Play {game.title.replace(/^Play /, '')} now</a>
+        <a class="btn" href={`/games/${game.slug}/`}>Play {game.title.replace(/^Play /, '')} now</a>
       </p>
     )}
 
@@ -52,7 +52,7 @@ const siblings = (await getCollection('guides', ({ data }) => !data.draft && dat
         <ul class="card-list">
           {siblings.map((e) => (
             <li>
-              <a class="title" href={`/guide/${e.id}`}>{e.data.heading}</a>
+              <a class="title" href={`/guide/${e.id}/`}>{e.data.heading}</a>
               <p>{e.data.description}</p>
             </li>
           ))}

@@ -28,7 +28,7 @@ const grouped = games
       {i > 0 && <h2>{group.game.title}</h2>}
       <ul class="card-list">
         {group.items.map((e) => (
-          <GuideCard href={`/guide/${e.id}`} title={e.data.heading} description={e.data.intro} />
+          <GuideCard href={`/guide/${e.id}/`} title={e.data.heading} description={e.data.intro} />
         ))}
       </ul>
       {i === 0 && <AdSlot label="Ad space — in guide list" />}

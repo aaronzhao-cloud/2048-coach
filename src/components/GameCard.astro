@@ -10,7 +10,7 @@ const { game } = Astro.props;
 ---
 
 <li>
-  <a class="title" href={`/games/${game.slug}`}>{game.title}</a>
+  <a class="title" href={`/games/${game.slug}/`}>{game.title}</a>
   <p>{game.intro}</p>
   {game.tags.length > 0 && (
     <p class="tags">{game.tags.map((t) => `#${t}`).join(' ')}</p>

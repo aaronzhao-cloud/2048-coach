@@ -54,4 +54,4 @@ There is exactly one situation worth breaking it: your corner lane is completely
 
 ## Practice routine
 
-Play three games where you do not care about score, only about whether the biggest tile stays in its corner for the whole run. Most people reach 512 or 1024 on the first or second try. Once that is automatic, read [the five mistakes](/guide/2048-mistakes) and [how solvers evaluate a board](/guide/2048-solver).
+Play three games where you do not care about score, only about whether the biggest tile stays in its corner for the whole run. Most people reach 512 or 1024 on the first or second try. Once that is automatic, read [the five mistakes](/guide/2048-mistakes/) and [how solvers evaluate a board](/guide/2048-solver/).

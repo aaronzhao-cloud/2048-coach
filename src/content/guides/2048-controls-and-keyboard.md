@@ -50,4 +50,4 @@ The original game was not built for screen readers, and tiles are rendered as st
 
 Your best score and current board are saved in this browser, not in an account. Clearing site data or switching browsers starts you from zero — which is expected, not a bug.
 
-Ready to play with the right habits from the first move? [The corner method](/guide/2048-strategy-corner-method) is the one piece of theory that changes the outcome.
+Ready to play with the right habits from the first move? [The corner method](/guide/2048-strategy-corner-method/) is the one piece of theory that changes the outcome.

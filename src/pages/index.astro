@@ -24,7 +24,7 @@ const top = guides.slice(0, 5);
   <GameFrame src={game.embed} title={game.seoTitle} height={game.height} />
 
   <p style="text-align:center;margin-top:24px;">
-    <a class="btn" href="/guide">Read the strategy guide</a>
+    <a class="btn" href="/guide/">Read the strategy guide</a>
   </p>
 
   <AdSlot label="Ad space — below game" />
@@ -45,7 +45,7 @@ const top = guides.slice(0, 5);
   <ul class="card-list">
     {top.map((g) => (
       <GuideCard
-        href={`/guide/${g.id}`}
+        href={`/guide/${g.id}/`}
         title={g.data.heading}
         description={g.data.intro}
       />
@@ -58,7 +58,7 @@ const top = guides.slice(0, 5);
       <ul class="card-list">
         {liveGames.filter((g) => g.slug !== game.slug).map((g) => (
           <li>
-            <a class="title" href={`/games/${g.slug}`}>{g.title}</a>
+            <a class="title" href={`/games/${g.slug}/`}>{g.title}</a>
             <p>{g.intro}</p>
           </li>
         ))}
