@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const guides = [
+  {
+    href: '/guide/how-to-play-2048',
+    title: 'How to Play 2048',
+    desc: 'Rules, controls, and what counts as a win — in two minutes.',
+  },
+  {
+    href: '/guide/2048-strategy-corner-method',
+    title: '2048 Strategy: The Corner Method',
+    desc: 'Keep your largest tile in one corner and never move it. The one rule that changes everything.',
+  },
+  {
+    href: '/guide/2048-mistakes',
+    title: '5 Mistakes That End Every Run',
+    desc: 'The habits that turn a winnable board into a dead end.',
+  },
+  {
+    href: '/guide/2048-highest-score',
+    title: 'What the Highest 2048 Score Actually Is',
+    desc: 'How scoring works, what is realistically reachable, and the theoretical ceiling.',
+  },
+  {
+    href: '/guide/2048-solver',
+    title: 'How a 2048 Solver Beats the Game',
+    desc: 'What an AI looks at that you do not — and how to copy it.',
+  },
+];
+---
+
+<BaseLayout
+  title="2048 Guides — Strategy, Mistakes, Scoring and Solvers"
+  description="Five practical guides to 2048: how to play, the corner strategy, the mistakes that end runs, how scoring works, and how solvers decide moves."
+>
+  <h1>2048 Guides</h1>
+  <p class="lead">
+    Short, specific, and written for people who keep dying at 512. No filler.
+  </p>
+
+  <ul class="guide-list">
+    {guides.map((g) => (
+      <li>
+        <a href={g.href}>{g.title}</a>
+        <p>{g.desc}</p>
+      </li>
+    ))}
+  </ul>
+
+  <p style="margin-top:32px;">
+    <a class="btn" href="/play">Play 2048 now</a>
+  </p>
+
+  <style>
+    .guide-list {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0;
+    }
+    .guide-list li {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .guide-list a {
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .guide-list a:hover {
+      text-decoration: underline;
+    }
+    .guide-list p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+  </style>
+</BaseLayout>

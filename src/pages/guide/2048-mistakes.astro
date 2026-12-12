@@ -1,0 +1,95 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+---
+
+<ArticleLayout
+  title="5 Mistakes That Kill Every 2048 Run (and How to Fix Them)"
+  description="Most 2048 runs end the same five ways. Here is what each mistake looks like on the board, why it happens, and the one change that fixes it."
+  heading="5 Mistakes That Kill Every 2048 Run"
+  intro="Runs rarely end because the tiles were unkind. They end because of five repeatable habits. Each one has a specific fix."
+>
+  <h2>Mistake 1 — Switching corners</h2>
+  <p>
+    <strong>What it looks like:</strong> your biggest tile starts bottom-left, then drifts to
+    bottom-right, then ends up somewhere in the middle.
+  </p>
+  <p>
+    <strong>Why it happens:</strong> the immediate merge looks attractive, so you press a direction
+    that repositions everything.
+  </p>
+  <p>
+    <strong>The fix:</strong> decide the corner in the first five moves and treat it as permanent.
+    If a merge requires moving the big tile out of its corner, skip that merge. There will be another
+    one later.
+  </p>
+
+  <h2>Mistake 2 — Using the wrong direction on the bottom row</h2>
+  <p>
+    <strong>What it looks like:</strong> the corner lane is full of small tiles that cannot merge,
+    while a perfectly good pair sits two squares away.
+  </p>
+  <p>
+    <strong>Why it happens:</strong> you press the direction that combines the most tiles in the
+    moment, not the direction that keeps the lane ordered.
+  </p>
+  <p>
+    <strong>The fix:</strong> before each move, ask “does this keep my edge order?” The edge should
+    read like a descending staircase away from the corner. If a move breaks that order, look for a
+    different move first.
+  </p>
+
+  <h2>Mistake 3 — Chasing the biggest tile</h2>
+  <p>
+    <strong>What it looks like:</strong> you spend twenty moves trying to merge 256 with 256 while the
+    rest of the board fills with 2s and 4s.
+  </p>
+  <p>
+    <strong>Why it happens:</strong> big numbers feel like progress.
+  </p>
+  <p>
+    <strong>The fix:</strong> the big merge happens last, not first. Spend your moves building the
+    other 256 next to it, and only then combine. Slow is smooth here.
+  </p>
+
+  <h2>Mistake 4 — Letting a large tile get stranded in the middle</h2>
+  <p>
+    <strong>What it looks like:</strong> a 128 or 256 sits in the middle of the board with small tiles
+    on all four sides, unable to move without dragging everything.
+  </p>
+  <p>
+    <strong>Why it happens:</strong> a merge happens off-corner and you keep building around it
+    instead of working it back.
+  </p>
+  <p>
+    <strong>The fix:</strong> as soon as a large tile appears off-corner, prioritise getting it back
+    to the corner lane — even at the cost of a few points. A stranded large tile usually ends the run
+    within fifty moves.
+  </p>
+
+  <h2>Mistake 5 — Playing past a lost board</h2>
+  <p>
+    <strong>What it looks like:</strong> the board is three-quarters full, your big tile is boxed in,
+    and you keep swiping hoping something opens up.
+  </p>
+  <p>
+    <strong>Why it happens:</strong> quitting feels like losing, so people grind.
+  </p>
+  <p>
+    <strong>The fix:</strong> learn to read “dead” early. If the corner lane is blocked, the big tile
+    has no path back, and fewer than four empty squares remain, the run is over. Restart and use the
+    time on a fresh board instead.
+  </p>
+
+  <h2>A quick checklist before every move</h2>
+  <ul>
+    <li>Is my biggest tile still in its corner?</li>
+    <li>Is the edge still in descending order?</li>
+    <li>Am I using two directions, or did I sneak in a third?</li>
+    <li>How many empty squares do I have left?</li>
+  </ul>
+  <p>
+    Four questions, about two seconds. Players who do this consistently reach 1024 far more often
+    than players who do not. If you want the theory behind it, read
+    <a href="/guide/2048-strategy-corner-method">the corner method</a>.
+  </p>
+</ArticleLayout>

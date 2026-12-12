@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GameFrame from '../components/GameFrame.astro';
+---
+
+<BaseLayout
+  title="Play 2048 Online — Free, Full Screen, No Download"
+  description="Play the classic 2048 game online for free. Arrow keys on desktop, swipe on mobile. No download, no sign-up, no ads blocking the board."
+>
+  <h1>Play 2048</h1>
+  <p class="lead">Arrow keys on desktop, swipe on mobile. Your best score is saved in this browser.</p>
+
+  <GameFrame height={660} />
+
+  <h2>Controls</h2>
+  <ul>
+    <li><strong>Desktop:</strong> arrow keys or WASD</li>
+    <li><strong>Mobile:</strong> swipe in any direction</li>
+    <li><strong>New game:</strong> the “New Game” button above the board</li>
+  </ul>
+
+  <h2>Stuck?</h2>
+  <p>
+    If the board is filling up, read <a href="/guide/2048-strategy-corner-method">the corner method</a>
+    first — it fixes the most common cause. Then check
+    <a href="/guide/2048-mistakes">the five mistakes</a> and
+    <a href="/guide/2048-solver">how a solver would play your board</a>.
+  </p>
+</BaseLayout>

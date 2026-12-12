@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GameFrame from '../components/GameFrame.astro';
+---
+
+<BaseLayout
+  title="2048 Game — Play Online Free, Plus Strategy That Actually Works"
+  description="Play 2048 online for free, no download or sign-up. Learn the corner strategy, avoid the 5 mistakes that end every run, and follow a step-by-step guide to reach 2048."
+>
+  <h1>Play 2048 — and learn how to actually win it</h1>
+  <p class="lead">
+    Free, no download, no sign-up. Use the arrow keys, or swipe on mobile.
+    When you get stuck, the guides below explain what to do differently.
+  </p>
+
+  <GameFrame height={640} />
+
+  <p style="text-align:center;margin-top:24px;">
+    <a class="btn" href="/guide">Read the strategy guide</a>
+  </p>
+
+  <h2>Why most runs die at 512</h2>
+  <p>
+    It is almost never bad luck. It is one of five things: switching corners, merging in the wrong
+    direction along the bottom row, chasing the biggest tile instead of protecting the corner,
+    letting a large tile get stranded in the middle, or playing ten moves past a board that was
+    already lost.
+  </p>
+  <p>
+    <a href="/guide/2048-strategy-corner-method">The corner method</a> covers the first fix, and
+    <a href="/guide/2048-mistakes">the five mistakes</a> covers the rest.
+  </p>
+
+  <h2>Start here</h2>
+  <ul>
+    <li><a href="/guide/how-to-play-2048">How to play 2048</a> — rules and controls in two minutes</li>
+    <li><a href="/guide/2048-strategy-corner-method">The corner method</a> — the one strategy that matters</li>
+    <li><a href="/guide/2048-mistakes">5 mistakes that end every run</a></li>
+    <li><a href="/guide/2048-highest-score">What the highest 2048 score actually is</a></li>
+    <li><a href="/guide/2048-solver">How a solver beats the game</a></li>
+  </ul>
+
+  <h2>About this site</h2>
+  <p>
+    2048Coach is an independent site built around one idea: the game is easy to start and hard to
+    finish, and almost nobody explains the finishing part. The game engine is the original
+    open-source 2048 by Gabriele Cirulli, used under the MIT license. Everything else — the guides,
+    the layout, the tooling — is ours.
+  </p>
+</BaseLayout>
