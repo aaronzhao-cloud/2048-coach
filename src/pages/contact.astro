@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
 ---
 
 <BaseLayout
-  title="Contact — 2048Coach"
-  description="How to reach 2048Coach with corrections, questions or advertising enquiries."
+  title={`Contact — ${site.name}`}
+  description={`How to reach ${site.name} with corrections, questions or advertising enquiries.`}
 >
   <h1>Contact</h1>
 
@@ -14,11 +15,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </p>
 
   <p style="font-size:20px;font-weight:700;">
-    <a href="mailto:hello@2048coach.com">hello@2048coach.com</a>
+    <a href={`mailto:${site.email}`}>{site.email}</a>
   </p>
 
   <p style="color:#7c7268;font-size:14px;">
-    Placeholder address — change it to your real mailbox before applying for AdSense.
+    This is a real mailbox monitored by the site owner.
   </p>
 
   <h2>What to include</h2>

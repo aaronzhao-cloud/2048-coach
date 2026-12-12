@@ -1,17 +1,20 @@
 ---
+import { site } from '../config/site';
+
 export interface Props {
   title: string;
   description: string;
   canonical?: string;
+  type?: string;
 }
 
-const { title, description, canonical } = Astro.props;
-const site = Astro.site ?? new URL('https://2048coach.pages.dev');
-const canonicalURL = canonical ? new URL(canonical, site) : new URL(Astro.url.pathname, site);
+const { title, description, canonical, type = 'website' } = Astro.props;
+const base = Astro.site ?? new URL(site.domain);
+const canonicalURL = canonical ? new URL(canonical, base) : new URL(Astro.url.pathname, base);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={site.locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -19,42 +22,46 @@ const canonicalURL = canonical ? new URL(canonical, site) : new URL(Astro.url.pa
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" type="image/x-icon" href="/game/favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {site.adsEnabled && site.adsenseClientId && (
+      <script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsenseClientId}`}
+        crossorigin="anonymous"
+      />
+    )}
     <slot name="head" />
   </head>
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/">2048<span>Coach</span></a>
+        <a class="brand" href="/" set:html={site.brandHtml} />
         <nav>
-          <a href="/play">Play</a>
-          <a href="/guide">Guide</a>
-          <a href="/about">About</a>
+          {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
         </nav>
       </div>
     </header>
 
     <main>
-      <slot />
+      <div class="wrap">
+        <slot />
+      </div>
     </main>
 
     <footer class="site-footer">
       <div class="wrap">
         <p>
-          <a href="/guide">Guide</a>
-          <a href="/play">Play</a>
-          <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
-          <a href="/contact">Contact</a>
+          {site.footerLinks.map((item) => <a href={item.href}>{item.label}</a>)}
         </p>
-        <p class="credit">
-          Game engine based on
-          <a href="https://github.com/gabrielecirulli/2048" rel="nofollow noopener" target="_blank">2048 by Gabriele Cirulli</a>,
-          licensed under MIT. Site independent and not affiliated with The New York Times.
-        </p>
+        <p class="credit" set:html={site.credit} />
       </div>
     </footer>
 
@@ -109,7 +116,7 @@ const canonicalURL = canonical ? new URL(canonical, site) : new URL(Astro.url.pa
       main { padding: 32px 0 56px; }
       h1 { font-size: clamp(26px, 4vw, 34px); line-height: 1.25; letter-spacing: -0.02em; }
       h2 { font-size: 22px; margin-top: 36px; letter-spacing: -0.01em; }
-      h3 { font-size: 17px; }
+      h3 { font-size: 17px; margin-top: 24px; }
       p { margin: 12px 0; }
       .lead { color: var(--muted); font-size: 17px; }
       .site-footer {
@@ -132,6 +139,18 @@ const canonicalURL = canonical ? new URL(canonical, site) : new URL(Astro.url.pa
         cursor: pointer;
       }
       .btn:hover { filter: brightness(0.97); }
+      .card-list { list-style: none; padding: 0; margin: 24px 0; }
+      .card-list > li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+      .card-list a.title {
+        font-size: 18px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .card-list a.title:hover { text-decoration: underline; }
+      .card-list p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+      @media (max-width: 520px) {
+        .site-header nav a { margin-left: 12px; font-size: 14px; }
+      }
     </style>
   </body>
 </html>

@@ -1,20 +1,16 @@
 ---
+// 通用游戏容器：传 src（iframe 地址）+ title + height，和具体是哪个游戏无关
 export interface Props {
+  src: string;
+  title: string;
   height?: number;
 }
 
-const { height = 640 } = Astro.props;
+const { src, title, height = 640 } = Astro.props;
 ---
 
 <div class="game-wrap">
-  <iframe
-    src="/game/index.html"
-    title="Play 2048 online for free"
-    width="100%"
-    height={height}
-    loading="eager"
-    scrolling="no"
-  ></iframe>
+  <iframe src={src} title={title} width="100%" height={height} loading="eager" scrolling="no"></iframe>
 </div>
 
 <style>
