@@ -16,6 +16,21 @@ const game = getGame(entry.data.game);
 const siblings = (await getCollection('guides', ({ data }) => !data.draft && data.game === entry.data.game))
   .filter((e) => e.id !== entry.id)
   .sort((a, b) => a.data.order - b.data.order);
+
+const base = Astro.site ?? new URL(site.domain);
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.heading,
+  description: entry.data.description,
+  inLanguage: site.locale,
+  url: new URL(Astro.url.pathname, base).href,
+  image: new URL('/og.png', base).href,
+  author: { '@type': 'Organization', name: site.name },
+  publisher: { '@type': 'Organization', name: site.name },
+  isPartOf: { '@type': 'WebSite', name: site.name, url: base.href },
+  about: { '@type': 'VideoGame', name: game?.title.replace(/^Play /, '') ?? entry.data.game },
+};
 ---
 
 <BaseLayout
@@ -23,6 +38,7 @@ const siblings = (await getCollection('guides', ({ data }) => !data.draft && dat
   description={entry.data.description}
   type="article"
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
   <article>
     <p class="crumb">
       <a href="/guide/">Guides</a>
