@@ -22,7 +22,7 @@ export const games: Game[] = [
     description:
       'Play the classic 2048 game online for free. Arrow keys on desktop, swipe on mobile. No download, no sign-up, no ads blocking the board.',
     intro: 'Arrow keys on desktop, swipe on mobile. Your best score is saved in this browser.',
-    embed: '/games/2048/index.html',
+    embed: '/game/2048/index.html',
     height: 660,
     tags: ['puzzle', 'numbers', 'classic'],
     controls: [
