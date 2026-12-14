@@ -52,6 +52,17 @@ const top = guides.slice(0, 5);
         <li><strong>Time to learn</strong><span>one run, about two minutes</span></li>
         <li><strong>Time to win</strong><span>weeks, unless you read the guides</span></li>
       </ul>
+
+      {top.length > 0 && (
+        <div class="reads">
+          <h3>Read next</h3>
+          <ul>
+            {top.slice(0, 4).map((g) => (
+              <li><a href={`/guide/${g.id}/`}>{g.data.heading}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
     </aside>
   </div>
 
@@ -118,6 +129,28 @@ const top = guides.slice(0, 5);
     font-weight: 600;
   }
   .mini span { display: block; font-size: 14.5px; color: var(--ink); margin-top: 2px; }
+
+  .reads { margin-top: 30px; }
+  .reads h3 {
+    margin: 0 0 8px;
+    font-size: 12.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--faint);
+    font-weight: 600;
+  }
+  .reads ul { list-style: none; padding: 0; margin: 0; }
+  .reads li { border-bottom: 1px solid var(--line); }
+  .reads li:first-child { border-top: 1px solid var(--line); }
+  .reads a {
+    display: block;
+    padding: 11px 0;
+    font-size: 14.5px;
+    text-decoration: none;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .reads a:hover { color: var(--muted); text-decoration: underline; }
 
   @media (max-width: 860px) {
     .board-row { grid-template-columns: 1fr; gap: 28px; }
