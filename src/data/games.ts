@@ -8,6 +8,8 @@ export interface Game {
   intro: string; // 页面导语
   embed: string; // iframe 指向自己的静态文件
   height: number; // iframe 高度
+  blurb: string; // 一句话说明（卡片 / 副标题）
+  frameWidth?: number; // 游戏框最大宽度
   tags: string[];
   controls: { label: string; value: string }[];
   live: boolean; // false 时不生成页面、不出现在列表
@@ -22,8 +24,10 @@ export const games: Game[] = [
     description:
       'Play the classic 2048 game online for free. Arrow keys on desktop, swipe on mobile. No download, no sign-up, no ads blocking the board.',
     intro: 'Arrow keys on desktop, swipe on mobile. Your best score is saved in this browser.',
+    blurb: 'Arrow keys on desktop, swipe on mobile. Your best score is saved in this browser.',
+    frameWidth: 540,
     embed: '/game/2048/',
-    height: 660,
+    height: 720,
     tags: ['puzzle', 'numbers', 'classic'],
     controls: [
       { label: 'Desktop', value: 'arrow keys or WASD' },

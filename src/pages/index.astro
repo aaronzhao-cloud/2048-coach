@@ -18,49 +18,58 @@ const top = guides.slice(0, 5);
   title={`${game.title} Online Free — Plus Strategy That Actually Works`}
   description={game.description}
 >
-  <h1>{game.title} — and learn how to actually win it</h1>
-  <p class="lead">{site.tagline} {game.intro}</p>
+  <section class="hero">
+    <p class="eyebrow">Free · no download · no account</p>
+    <h1>Play 2048 online, free.</h1>
+    <p class="lead">
+      Arrow keys on desktop, swipe on mobile. Your best score stays in this browser. The guides
+      below are for the part nobody explains: finishing a run.
+    </p>
+  </section>
 
-  <GameFrame src={game.embed} title={game.seoTitle} height={game.height} />
+  <div class="board-row">
+    <div class="board">
+      <GameFrame
+        src={game.embed}
+        title={game.seoTitle}
+        height={game.height}
+        maxWidth={game.frameWidth}
+      />
+    </div>
 
-  <p style="text-align:center;margin-top:24px;">
-    <a class="btn" href="/guide/">Read the strategy guide</a>
-  </p>
+    <aside class="side">
+      <h2>New to it?</h2>
+      <p>
+        Swipe or arrow to move every tile. Two tiles with the same number merge into one. The goal is
+        a single 2048 tile — and then the board keeps going.
+      </p>
+      <div class="btn-row">
+        <a class="btn" href="/guide/how-to-play-2048/">How to play</a>
+        <a class="btn ghost" href="/guide/2048-strategy-corner-method/">The corner method</a>
+      </div>
+      <ul class="mini">
+        <li><strong>Best score</strong><span>saved locally, nothing uploaded</span></li>
+        <li><strong>Time to learn</strong><span>one run, about two minutes</span></li>
+        <li><strong>Time to win</strong><span>weeks, unless you read the guides</span></li>
+      </ul>
+    </aside>
+  </div>
 
   <AdSlot label="Ad space — below game" />
 
   <h2>Why most runs die early</h2>
   <p>
-    It is almost never bad luck. It is a handful of repeatable habits: switching corners,
-    merging in the wrong direction along the edge, chasing the biggest tile instead of
-    protecting the corner, letting a large tile get stranded, or playing ten moves past a
-    board that was already lost.
-  </p>
-  <p>
-    <a href="/guide/2048-strategy-corner-method">The corner method</a> covers the first fix, and
-    <a href="/guide/2048-mistakes">the five mistakes</a> covers the rest.
+    It is almost never bad luck. It is a handful of repeatable habits: switching corners, merging in
+    the wrong direction along the edge, chasing the biggest tile instead of protecting the corner, or
+    playing ten moves past a board that was already lost.
   </p>
 
-  <h2>Start here</h2>
-  <ul class="card-list">
-    {top.map((g) => (
-      <GuideCard
-        href={`/guide/${g.id}/`}
-        title={g.data.heading}
-        description={g.data.intro}
-      />
-    ))}
-  </ul>
-
-  {liveGames.length > 1 && (
+  {top.length > 0 && (
     <>
-      <h2>More games</h2>
+      <h2>Start here</h2>
       <ul class="card-list">
-        {liveGames.filter((g) => g.slug !== game.slug).map((g) => (
-          <li>
-            <a class="title" href={`/games/${g.slug}/`}>{g.title}</a>
-            <p>{g.intro}</p>
-          </li>
+        {top.map((g) => (
+          <GuideCard href={`/guide/${g.id}/`} title={g.data.heading} description={g.data.intro} />
         ))}
       </ul>
     </>
@@ -68,9 +77,50 @@ const top = guides.slice(0, 5);
 
   <h2>About this site</h2>
   <p>
-    {site.name} is an independent site built around one idea: these games are easy to start and
-    hard to finish, and almost nobody explains the finishing part. The game engine is the original
-    open-source release, used under its license. Everything else — the guides, the layout, the
-    tooling — is ours.
+    {site.name} is an independent site built around one idea: this game is easy to start and hard to
+    finish, and almost nobody explains the finishing part. The engine is the original open-source
+    release; the guides are ours.
   </p>
 </BaseLayout>
+
+<style>
+  .hero { max-width: 62ch; }
+  .hero .lead { margin-bottom: 0; }
+
+  .board-row {
+    display: grid;
+    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    gap: 44px;
+    align-items: start;
+    margin-top: 34px;
+  }
+  .board :global(.game-wrap) { width: 100%; }
+  .side { padding-top: 4px; }
+  .side h2 { margin: 0 0 10px; font-size: 18px; }
+  .side p { color: var(--muted); font-size: 15px; margin: 0 0 6px; }
+  .side .btn-row { margin: 20px 0 26px; }
+  .side .btn { padding: 10px 18px; font-size: 14.5px; }
+
+  .mini {
+    list-style: none;
+    padding: 18px 0 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 12px;
+  }
+  .mini strong {
+    display: block;
+    font-size: 12.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--faint);
+    font-weight: 600;
+  }
+  .mini span { display: block; font-size: 14.5px; color: var(--ink); margin-top: 2px; }
+
+  @media (max-width: 860px) {
+    .board-row { grid-template-columns: 1fr; gap: 28px; }
+    .board :global(.game-wrap) { max-width: 560px; margin: 0 auto; }
+  }
+</style>

@@ -1,0 +1,21 @@
+/* 嵌入站内 iframe 时的紧凑版式：原版按整页设计，顶部留白 80px，塞进 660px 的框会被切掉 */
+html, body { background: transparent; }
+body { margin: 0; padding: 18px 10px 22px; font-size: 15px; line-height: 1.45; }
+
+.container { width: 500px; max-width: 100%; margin: 0 auto; padding: 0; }
+h1.title { font-size: 42px; line-height: 1; letter-spacing: -0.03em; }
+
+.scores-container { margin-top: 4px; }
+.score-container, .best-container { padding: 10px 16px; font-size: 19px; height: 22px; line-height: 42px; border-radius: 4px; margin-top: 2px; }
+.score-container:after, .best-container:after { top: 7px; font-size: 10px; line-height: 10px; letter-spacing: 0.08em; }
+
+.above-game { margin: 10px 0 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.game-intro { flex: 1; margin: 0; font-size: 14px; line-height: 1.35; }
+.restart-button { display: inline-block; padding: 9px 14px; font-size: 13.5px; border-radius: 6px; margin: 0; white-space: nowrap; }
+
+.game-container { margin-top: 0; }
+.game-explanation { margin: 16px 0 0; font-size: 12.5px; line-height: 1.5; color: #8a8073; }
+.game-explanation .important { font-weight: 700; }
+hr { display: none; }
+.game-explanation + p { font-size: 11.5px; color: #a39a8d; margin-top: 10px; }
+.game-message p { font-size: 42px; }
