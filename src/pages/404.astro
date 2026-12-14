@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { games } from '../data/games';
+---
+<BaseLayout
+  title="Page not found — 2048Coach"
+  description="That page does not exist. Jump back into 2048 or pick a strategy guide instead."
+>
+  <meta slot="head" name="robots" content="noindex, follow" />
+  <h1>That page is not here</h1>
+  <p class="lead">Either it moved or it never existed. Both are fine — nothing was lost.</p>
+  <p><a class="btn" href="/games/2048/">Play 2048</a> <a class="btn" href="/guide/">Read the guides</a></p>
+  <h2>Popular pages</h2>
+  <ul class="card-list">
+    <li><a class="title" href="/guide/how-to-play-2048/">How to play 2048</a><p>Controls, rules, and what counts as a win.</p></li>
+    <li><a class="title" href="/guide/2048-strategy-corner-method/">The corner method</a><p>One corner, one rule, and the score stops stalling.</p></li>
+    <li><a class="title" href="/guide/2048-mistakes/">5 mistakes that end runs</a><p>The five habits that kill a run, with fixes.</p></li>
+    <li><a class="title" href="/guide/2048-highest-score/">Highest score possible</a><p>What 3,932,156 means and what humans actually reach.</p></li>
+  </ul>
+  {games.filter((g) => g.live).length > 0 && (
+    <>
+      <h2>Games</h2>
+      <ul class="card-list">
+        {games.filter((g) => g.live).map((g) => (
+          <li><a class="title" href={`/games/${g.slug}/`}>{g.title}</a><p>{g.intro.slice(0, 120)}…</p></li>
+        ))}
+      </ul>
+    </>
+  )}
+</BaseLayout>
