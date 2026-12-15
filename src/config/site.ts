@@ -22,6 +22,9 @@ export const site = {
   ],
   adsEnabled: false, // AdSense 过审后改成 true
   adsenseClientId: '', // 例如 ca-pub-1234567890123456
+  // Search Console / Bing 站长验证用，填了才输出对应 meta
+  googleSiteVerification: '',
+  bingSiteVerification: '',
   credit:
     'Game engine based on <a href="https://github.com/gabrielecirulli/2048" rel="nofollow noopener" target="_blank">2048 by Gabriele Cirulli</a>, licensed under MIT. Site independent and not affiliated with The New York Times.',
 };
