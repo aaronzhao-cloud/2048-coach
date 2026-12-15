@@ -1,14 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GameCard from '../../components/GameCard.astro';
+import GuideCard from '../../components/GuideCard.astro';
 import AdSlot from '../../components/AdSlot.astro';
+import { getCollection } from 'astro:content';
 import { liveGames } from '../../data/games';
 import { site } from '../../config/site';
+
+const guides = (await getCollection('guides', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+);
 ---
 
 <BaseLayout
   title={`All games — ${site.name}`}
-  description="Every game on the site, free to play in the browser, with a strategy guide for each one."
+  description="The games on 2048Coach, free to play in the browser, plus the written guides that go with them: how to play, the corner method, tile values, and the mistakes that end runs."
 >
   <h1>All games</h1>
   <p class="lead">Everything here runs in the browser. No download, no account.</p>
@@ -16,6 +22,35 @@ import { site } from '../../config/site';
   <ul class="card-list">
     {liveGames.map((game) => <GameCard game={game} />)}
   </ul>
+
+  <h2>One game, done properly</h2>
+  <p>
+    There is one game here, and it is 2048. A shelf of five half-built games would be worse than one
+    board that actually works: the arrow keys respond straight away, the tile slide is short enough
+    that it never feels slow, the score is the real original rule set, and the whole thing plays full
+    screen with no download, no sign-up and nothing covering the board.
+  </p>
+  <p>
+    The rules take ten seconds: two tiles start, every move spawns a 2 or a 4, and equal tiles merge
+    once per move. Nothing is randomised to make it harder and nothing is locked behind an account.
+    What takes longer is the strategy — which is what the guides below are for.
+  </p>
+
+  <h2>Guides for this game</h2>
+  <p>
+    Twelve written guides, all specific rather than motivational: the corner method, what each tile
+    value is worth, what a good score looks like at each stage, the mistakes that end most runs, and
+    the honest answer on undo and on when to restart instead of grinding a dead board.
+  </p>
+  <ul class="card-list">
+    {guides.map((e) => (
+      <GuideCard href={`/guide/${e.id}/`} title={e.data.heading} description={e.data.intro} />
+    ))}
+  </ul>
+
+  <p>
+    <a href="/guide/">All guides in one place</a> · <a href="/">Play 2048</a>
+  </p>
 
   <AdSlot label="Ad space — games list" />
 </BaseLayout>

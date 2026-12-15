@@ -1,5 +1,6 @@
 ---
 title: "2048 Highest Score: What's Actually Possible (and What's Realistic)"
+seoTitle: "2048 Highest Score: What's Realistic, What Isn't"
 description: "How 2048 scoring works, what a good score looks like at each stage, the realistic ceiling for humans, and why the theoretical maximum is so much higher."
 heading: "2048 Highest Score: What's Actually Possible"
 intro: "There are three different numbers people mean by \"highest score\" in 2048: the record on the leaderboard, the best a strong human can do, and the mathematical maximum. They differ by orders of magnitude."

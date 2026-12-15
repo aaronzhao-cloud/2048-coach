@@ -1,5 +1,6 @@
 ---
 title: "2048 vs Threes: What's Actually Different (and Why It Matters)"
+seoTitle: "2048 vs Threes — What's Actually Different"
 description: "Threes came first, 2048 became famous. The merge rules, the board, the spawning behaviour and the difficulty are all different — here is the honest comparison."
 heading: "2048 vs Threes: What's Actually Different"
 intro: "They look like the same game with different numbers. They are not: the merge rule alone changes what strategy works."

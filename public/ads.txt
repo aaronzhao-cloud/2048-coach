@@ -1,3 +1,2 @@
-#GameMonetize.com
-google.com, pub-5519830896693885, DIRECT, f08c47fec0942fa0
-google.com, pub-4764333688337558, DIRECT, f08c47fec0942fa0
+# 自动生成：scripts/ads.mjs。不要手改这个文件。
+# adsenseClientId 还没填，审核前把 ca-pub-xxxxxxxxxxxxxxxx 写进 src/config/site.ts 再 build
