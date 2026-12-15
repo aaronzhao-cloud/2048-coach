@@ -12,6 +12,7 @@ export function getStaticPaths() {
 }
 
 const { game } = Astro.props;
+const isExternal = game.external === true;
 const guides = (await getCollection('guides', ({ data }) => !data.draft && data.game === game.slug)).sort(
   (a, b) => a.data.order - b.data.order
 );
@@ -59,8 +60,12 @@ const crumbLd = {
   </div>
 
   <div class="stage-foot">
-    <a class="btn ghost" href={`/game/${game.slug}/`}>Full screen</a>
-    <span class="tap">Your best score is saved in this browser.</span>
+    {!isExternal && <a class="btn ghost" href={`/game/${game.slug}/`}>Full screen</a>}
+    <span class="tap">
+      {isExternal
+        ? 'Free to play here — the game loads in this page, no download, no sign-up.'
+        : 'Your best score is saved in this browser.'}
+    </span>
   </div>
 
   {game.controls.length > 0 && (
