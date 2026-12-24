@@ -1,7 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import GameCard from '../../components/GameCard.astro';
-import GuideCard from '../../components/GuideCard.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { getCollection } from 'astro:content';
 import { liveGames } from '../../data/games';
@@ -10,47 +8,144 @@ import { site } from '../../config/site';
 const guides = (await getCollection('guides', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order
 );
+
+const pattern = [2, 0, 0, 4, 0, 8, 0, 0, 0, 0, 16, 0, 2, 0, 0, 64];
 ---
 
 <BaseLayout
   title={`All games — ${site.name}`}
   description="The games on 2048Coach, free to play in the browser, plus the written guides that go with them: how to play, the corner method, tile values, and the mistakes that end runs."
 >
-  <h1>All games</h1>
-  <p class="lead">Everything here runs in the browser. No download, no account.</p>
+  <header class="head">
+    <p class="eyebrow">Games</p>
+    <h1>One board, done properly.</h1>
+    <p class="lead">
+      No shelf of half-built games. Everything here is playable in the page, with the coach bar built
+      in — no download, no account, nothing covering the board.
+    </p>
+  </header>
 
-  <ul class="card-list">
-    {liveGames.map((game) => <GameCard game={game} />)}
-  </ul>
-
-  <h2>One game, done properly</h2>
-  <p>
-    There is one game here, and it is 2048. A shelf of five half-built games would be worse than one
-    board that actually works: the arrow keys respond straight away, the tile slide is short enough
-    that it never feels slow, the score is the real original rule set, and the whole thing plays full
-    screen with no download, no sign-up and nothing covering the board.
-  </p>
-  <p>
-    The rules take ten seconds: two tiles start, every move spawns a 2 or a 4, and equal tiles merge
-    once per move. Nothing is randomised to make it harder and nothing is locked behind an account.
-    What takes longer is the strategy — which is what the guides below are for.
-  </p>
-
-  <h2>Guides for this game</h2>
-  <p>
-    Twelve written guides, all specific rather than motivational: the corner method, what each tile
-    value is worth, what a good score looks like at each stage, the mistakes that end most runs, and
-    the honest answer on undo and on when to restart instead of grinding a dead board.
-  </p>
-  <ul class="card-list">
-    {guides.map((e) => (
-      <GuideCard href={`/guide/${e.id}/`} title={e.data.heading} description={e.data.intro} />
+  <ul class="game-grid">
+    {liveGames.map((game) => (
+      <li>
+        <a href={`/games/${game.slug}/`}>
+          <span class="thumb" aria-hidden="true">
+            {pattern.map((v) => <i class={v ? `v${v}` : ''} />)}
+          </span>
+          <span class="meta">
+            <span class="gtitle">{game.title}</span>
+            <span class="gdesc">{game.intro}</span>
+            <span class="gorow">
+              <span class="play">Play now →</span>
+              {game.tags.length > 0 && <span class="tags">{game.tags.map((t) => `#${t}`).join(' ')}</span>}
+            </span>
+          </span>
+        </a>
+      </li>
     ))}
   </ul>
 
+  <h2>The rules, in ten seconds</h2>
   <p>
-    <a href="/guide/">All guides in one place</a> · <a href="/">Play 2048</a>
+    Two tiles start. Every move spawns a 2 or a 4, and equal tiles merge once per move. Nothing is
+    randomised to make it harder, and nothing is locked behind an account. What takes longer is the
+    strategy — which is what the guides below are for.
   </p>
+
+  <h2>Guides for this game</h2>
+  <ul class="guide-grid">
+    {guides.slice(0, 6).map((e, n) => (
+      <li>
+        <a href={`/guide/${e.id}/`}>
+          <span class="gnum">{String(n + 1).padStart(2, '0')}</span>
+          <span class="gtitle">{e.data.heading}</span>
+          <span class="gdesc">{e.data.intro}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="more"><a class="btn ghost" href="/guide/">All {guides.length} guides</a></p>
 
   <AdSlot label="Ad space — games list" />
 </BaseLayout>
+
+<style>
+  .head { max-width: 760px; }
+  .head h1 { font-size: clamp(28px, 3.8vw, 40px); }
+  .head .lead { margin-bottom: 0; }
+
+  .game-grid { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 14px; }
+  .game-grid a {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 18px;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .game-grid a:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+
+  .thumb {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    background: #b3a397;
+    border-radius: 12px;
+    padding: 10px;
+    aspect-ratio: 1 / 1;
+  }
+  .thumb i { border-radius: 5px; background: rgba(238, 228, 218, 0.36); }
+  .thumb .v2 { background: #eee4da; }
+  .thumb .v4 { background: #ede0c8; }
+  .thumb .v8 { background: #f2b179; }
+  .thumb .v16 { background: #f59563; }
+  .thumb .v64 { background: #f65e3b; }
+
+  .meta { display: grid; gap: 6px; }
+  .meta .gtitle { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+  .meta .gdesc { font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+  .gorow { display: flex; align-items: center; gap: 12px; margin-top: 4px; flex-wrap: wrap; }
+  .play { font-weight: 750; font-size: 14px; color: var(--brand); }
+  .tags { font-size: 12px; color: #b7ada2; letter-spacing: 0.02em; }
+
+  .guide-grid {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .guide-grid a {
+    display: block;
+    height: 100%;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 20px;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .guide-grid a:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); border-color: #d9cfbd; }
+  .gnum {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .guide-grid .gtitle { display: block; font-size: 17.5px; font-weight: 750; line-height: 1.3; margin-bottom: 6px; }
+  .guide-grid .gdesc { display: block; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .more { margin-top: 18px; }
+
+  @media (max-width: 720px) {
+    .game-grid a { grid-template-columns: 1fr; gap: 14px; }
+    .thumb { max-width: 210px; }
+    .guide-grid { grid-template-columns: 1fr; gap: 10px; }
+  }
+</style>

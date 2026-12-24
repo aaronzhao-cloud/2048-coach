@@ -10,8 +10,8 @@ export interface Props {
 const { src, title, height = 640, maxWidth = 960 } = Astro.props;
 ---
 
-<div class="game-wrap" style={`max-width:${maxWidth}px`}>
-  <iframe src={src} title={title} width="100%" height={height} loading="eager" scrolling="no"></iframe>
+<div class="game-wrap" style={`max-width:${maxWidth}px;--fh:${height}px`}>
+  <iframe class="gf" src={src} title={title} width="100%" height={height} loading="eager" scrolling="no"></iframe>
 </div>
 
 <style>
@@ -28,4 +28,30 @@ const { src, title, height = 640, maxWidth = 960 } = Astro.props;
     border: 0;
     width: 100%;
   }
+  @media (max-width: 640px) {
+    iframe { height: calc(var(--fh) - 100px) !important; }
+  }
 </style>
+
+<script is:inline>
+  // 嵌入时隐藏游戏内的品牌字，避免与站点 header 重复；分数胶囊保留
+  (function () {
+    var hide = function (f) {
+      try {
+        var d = f.contentDocument;
+        if (!d || !d.head || d.getElementById('gf-hide')) return;
+        var st = d.createElement('style');
+        st.id = 'gf-hide';
+        st.textContent =
+          '.g-brand{display:none!important} .g-head{justify-content:flex-end} .g{padding-top:6px!important} .g-head{margin-top:-4px}';
+        d.head.appendChild(st);
+      } catch (e) {}
+    };
+    document.querySelectorAll('iframe.gf').forEach(function (f) {
+      f.addEventListener('load', function () {
+        hide(f);
+      });
+      hide(f);
+    });
+  })();
+</script>

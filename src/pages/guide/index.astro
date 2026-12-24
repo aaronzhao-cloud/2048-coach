@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import GuideCard from '../../components/GuideCard.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { getCollection } from 'astro:content';
 import { games } from '../../data/games';
@@ -20,18 +19,89 @@ const grouped = games
   title={`Guide — ${site.name}`}
   description="Strategy guides for every game on the site: how to play, the method that works, the mistakes that end runs, and what score is realistic."
 >
-  <h1>Guides</h1>
-  <p class="lead">Short, specific, and written for people who already lost a few times.</p>
+  <header class="head">
+    <p class="eyebrow">Guides</p>
+    <h1>{all.length} guides for one game, written for people who already lost a few times.</h1>
+    <p class="lead">
+      No warm-up tips. Each page answers one question you only ask after a run dies: where the corner
+      went, what a 256 tile is actually worth, whether to keep going or restart.
+    </p>
+  </header>
 
   {grouped.map((group, i) => (
     <>
       {i > 0 && <h2>{group.game.title}</h2>}
-      <ul class="card-list">
-        {group.items.map((e) => (
-          <GuideCard href={`/guide/${e.id}/`} title={e.data.heading} description={e.data.intro} />
+      <ul class="guide-grid">
+        {group.items.map((e, n) => (
+          <li>
+            <a href={`/guide/${e.id}/`}>
+              <span class="gnum">{String(n + 1).padStart(2, '0')}</span>
+              <span class="gtitle">{e.data.heading}</span>
+              <span class="gdesc">{e.data.intro}</span>
+            </a>
+          </li>
         ))}
       </ul>
       {i === 0 && <AdSlot label="Ad space — in guide list" />}
     </>
   ))}
+
+  <p class="cta-row">
+    <a class="btn gold" href="/#board">Play 2048 now</a>
+    <a class="btn ghost" href="/games/2048/">Open the full-screen board</a>
+  </p>
 </BaseLayout>
+
+<style>
+  .head { max-width: 800px; }
+  .head h1 { font-size: clamp(26px, 3.6vw, 38px); }
+  .head .lead { margin-bottom: 0; }
+
+  .guide-grid {
+    list-style: none;
+    padding: 0;
+    margin: 26px 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .guide-grid a {
+    display: block;
+    height: 100%;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 20px;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .guide-grid a:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-2);
+    border-color: #d9cfbd;
+  }
+  .gnum {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .gtitle {
+    display: block;
+    font-size: 17.5px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .gdesc { display: block; font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 44px 0 0; }
+
+  @media (max-width: 760px) {
+    .guide-grid { grid-template-columns: 1fr; gap: 10px; }
+    .cta-row .btn { width: 100%; }
+  }
+</style>

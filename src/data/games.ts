@@ -46,7 +46,7 @@ const localGames: Game[] = [
     blurb: 'Arrow keys on desktop, swipe on mobile. Your best score is saved in this browser.',
     frameWidth: 540,
     embed: '/game/2048/',
-    height: 720,
+    height: 700,
     tags: ['puzzle', 'numbers', 'classic'],
     controls: [
       { label: 'Desktop', value: 'arrow keys or WASD' },
@@ -56,6 +56,44 @@ const localGames: Game[] = [
     live: true,
     credit:
       'Engine: <a href="https://github.com/gabrielecirulli/2048" rel="nofollow noopener" target="_blank">2048</a> by Gabriele Cirulli, MIT License.',
+  },
+  {
+    slug: 'memory',
+    title: 'Play Memory Flip',
+    seoTitle: 'Memory Flip — Free Matching Game, No Download',
+    description:
+      'Flip cards and match the pairs. A calm two-minute memory game that runs in the browser — no download, no account, works on phone and desktop.',
+    intro: 'Flip two cards, keep the pairs. Sixteen cards, eight pairs, one best score.',
+    blurb: 'Sixteen cards, eight pairs. Calm, quick, and saved in this browser.',
+    frameWidth: 520,
+    embed: '/game/memory/',
+    height: 720,
+    tags: ['memory', 'relax', 'quick'],
+    controls: [
+      { label: 'Desktop', value: 'click two cards' },
+      { label: 'Mobile', value: 'tap two cards' },
+      { label: 'Goal', value: 'clear all eight pairs in as few moves as you can' },
+    ],
+    live: true,
+  },
+  {
+    slug: 'snake',
+    title: 'Play Snake',
+    seoTitle: 'Play Snake Online — Free, Full Screen, No Download',
+    description:
+      'The classic snake game in the browser. Eat the gold squares, avoid the walls and your own tail. No download, no account, works on phone and desktop.',
+    intro: 'Eat the gold, avoid the walls. Speed stays the same — the board just gets longer.',
+    blurb: 'Arrows or swipe. Eat the gold, do not hit the tail.',
+    frameWidth: 520,
+    embed: '/game/snake/',
+    height: 720,
+    tags: ['arcade', 'classic', 'quick'],
+    controls: [
+      { label: 'Desktop', value: 'arrow keys or WASD, space to pause' },
+      { label: 'Mobile', value: 'swipe to steer' },
+      { label: 'Goal', value: 'fill as much of the board as you can' },
+    ],
+    live: true,
   },
 ];
 

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://2048-coach.pages.dev/games/memory/">
+<title>Memory Flip</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#faf8ef">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="g">
+  <header class="g-head">
+    <div class="g-stat"><span>Moves</span><b id="moves">0</b></div>
+    <div class="g-stat"><span>Best</span><b id="best">—</b></div>
+    <button class="g-new" id="new" type="button">New game</button>
+  </header>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="g-tip" id="tip">Flip two cards. Matching pairs stay open.</p>
+
+  <div class="over" id="over" hidden>
+    <div class="over-card">
+      <p class="over-title">All matched</p>
+      <p class="over-sub" id="overSub"></p>
+      <button class="over-btn" id="again" type="button">Play again</button>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
