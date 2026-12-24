@@ -370,13 +370,8 @@ body {
 }
 
 /* ---------- footer bits ---------- */
-.credit {
-  margin: 0;
-  font-size: 10px;
-  color: #b6ab9d;
-  text-align: center;
-  line-height: 1.4;
-}
+.credit { margin: 2px 0 0; text-align: center; font-size: 10.5px; color: #b3a79a; }
+.credit a { color: #a89889; }
 
 .credit a {
   color: #a3978a;
