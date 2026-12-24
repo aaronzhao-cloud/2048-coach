@@ -178,7 +178,7 @@ function newGame() {
   el.over.hidden = true;
   el.blame.textContent = 'Blame the mine';
   el.bubble.hidden = true;
-  el.tip.textContent = '';
+  el.tip.textContent = 'Tap to dig · Hold to flag';
   build();
   render();
   setLeft();
@@ -317,8 +317,8 @@ el.flagBtn.addEventListener('click', () => {
   el.flagBtn.setAttribute('aria-pressed', flagMode ? 'true' : 'false');
   el.flagBtn.textContent = flagMode ? '🚩 Flag on' : '🚩 Flag mode';
   el.tip.textContent = flagMode
-    ? 'Flag mode: tap a cell to mark a mine. Tap 🚩 again to go back to clearing.'
-    : '';
+    ? 'Flag mode on · tap cells to flag'
+    : 'Tap to dig · Hold to flag';
 });
 
 el.levels.addEventListener('click', (e) => {
