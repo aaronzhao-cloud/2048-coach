@@ -93,11 +93,6 @@ const crumbLd = {
 
     <AdSlot label="Ad space — below article" />
 
-    {game && (
-      <p style="margin-top:32px;">
-        <a class="btn" href={`/games/${game.slug}/`}>Play {game.title.replace(/^Play /, '')} now</a>
-      </p>
-    )}
 
     {siblings.length > 0 && (
       <>
