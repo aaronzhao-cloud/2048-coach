@@ -13,7 +13,7 @@
 <body>
 <div class="g">
   <header class="g-head">
-    <div class="g-stat"><span>Score</span><b id="score">0</b></div>
+    <div class="g-stat" id="scoreBox"><span>Score</span><b id="score">0</b></div>
     <div class="g-stat"><span>Best</span><b id="best">—</b></div>
     <button class="g-new" id="pause" type="button">Pause</button>
   </header>
@@ -23,13 +23,20 @@
     <div class="over" id="over" hidden>
       <div class="over-card">
         <p class="over-title" id="overTitle">Ready?</p>
-        <p class="over-sub" id="overSub">Arrows or swipe. Eat the gold, do not hit the walls.</p>
+        <p class="over-sub" id="overSub">Eat the gold. Do not hit the walls.</p>
         <button class="over-btn" id="start" type="button">Start</button>
       </div>
     </div>
   </div>
 
-  <p class="g-tip">Arrows / WASD on desktop · swipe on mobile</p>
+  <div class="dpad" id="dpad">
+    <button type="button" data-d="u" aria-label="up">▲</button>
+    <button type="button" data-d="l" aria-label="left">◀</button>
+    <button type="button" data-d="d" aria-label="down">▼</button>
+    <button type="button" data-d="r" aria-label="right">▶</button>
+  </div>
+
+  <p class="g-tip" id="tip">Arrows / WASD · swipe or use the pad</p>
 </div>
 <script src="app.js"></script>
 </body>

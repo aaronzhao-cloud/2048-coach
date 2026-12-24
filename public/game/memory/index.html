@@ -14,17 +14,24 @@
 <div class="g">
   <header class="g-head">
     <div class="g-stat"><span>Moves</span><b id="moves">0</b></div>
-    <div class="g-stat"><span>Best</span><b id="best">—</b></div>
-    <button class="g-new" id="new" type="button">New game</button>
+    <div class="g-stat"><span>Time</span><b id="time">0:00</b></div>
+    <button class="g-new" id="new" type="button">New</button>
   </header>
+
+  <div class="levels">
+    <button class="lv on" type="button" data-pairs="8">Easy</button>
+    <button class="lv" type="button" data-pairs="10">Medium</button>
+    <button class="lv" type="button" data-pairs="15">Hard</button>
+    <span class="g-best">Best <b id="best">—</b></span>
+  </div>
 
   <div class="grid" id="grid"></div>
 
-  <p class="g-tip" id="tip">Flip two cards. Matching pairs stay open.</p>
+  <p class="g-tip" id="tip">Flip two cards · matching pairs stay open</p>
 
   <div class="over" id="over" hidden>
     <div class="over-card">
-      <p class="over-title">All matched</p>
+      <p class="over-title" id="overTitle">All matched</p>
       <p class="over-sub" id="overSub"></p>
       <button class="over-btn" id="again" type="button">Play again</button>
     </div>
