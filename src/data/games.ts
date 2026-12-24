@@ -77,6 +77,25 @@ const localGames: Game[] = [
     live: true,
   },
   {
+    slug: 'minesweeper',
+    title: 'Play Minesweeper',
+    seoTitle: 'Play Minesweeper Online — Free, No Download, No Install',
+    description:
+      'The classic minesweeper, free in your browser. Clear every safe square, flag the mines, and finish the board in under a minute. No download, no account, works on phone and desktop.',
+    intro: 'The Windows classic, without the install. Clear the safe squares, flag the mines, and try to beat your own time.',
+    blurb: 'The Windows classic. Clear the safe squares, flag the mines, beat your time.',
+    frameWidth: 520,
+    embed: '/game/minesweeper/',
+    height: 760,
+    tags: ['puzzle', 'logic', 'classic'],
+    controls: [
+      { label: 'Clear', value: 'tap or click a square' },
+      { label: 'Flag', value: 'long-press, right-click, or turn on flag mode' },
+      { label: 'Numbers', value: 'how many mines touch that square' },
+    ],
+    live: true,
+  },
+  {
     slug: 'snake',
     title: 'Play Snake',
     seoTitle: 'Play Snake Online — Free, Full Screen, No Download',

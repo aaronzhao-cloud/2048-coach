@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://2048-coach.pages.dev/games/minesweeper/">
+<title>Minesweeper</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#faf8ef">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="g">
+  <header class="g-head">
+    <div class="g-stat"><span>Mines</span><b id="left">10</b></div>
+    <button class="g-face" id="face" type="button" aria-label="New game">🙂</button>
+    <div class="g-stat"><span>Time</span><b id="time">0</b></div>
+  </header>
+
+  <div class="levels" id="levels">
+    <button type="button" data-size="9" data-mines="10" class="on">Easy</button>
+    <button type="button" data-size="12" data-mines="24">Medium</button>
+    <button type="button" class="flag" id="flagBtn" aria-pressed="false">🚩 Flag mode</button>
+  </div>
+
+  <div class="board" id="board"></div>
+
+  <p class="g-tip" id="tip"></p>
+
+  <div class="over" id="over" hidden>
+    <div class="over-card">
+      <p class="over-title" id="overTitle">Boom</p>
+      <p class="over-sub" id="overSub"></p>
+      <button class="over-btn" id="again" type="button">Play again</button>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
