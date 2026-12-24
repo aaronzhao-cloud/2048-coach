@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://2048-coach.pages.dev/games/bubble-shooter/">
+<title>Bubble Shooter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#faf8ef">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="g">
+  <header class="g-head">
+    <div class="g-stat"><span>Score</span><b id="score">0</b></div>
+    <div class="g-stat"><span>Best</span><b id="best">—</b></div>
+    <button class="g-new" id="new" type="button">New</button>
+  </header>
+
+  <div class="board">
+    <canvas id="cv"></canvas>
+    <div class="over" id="over" hidden>
+      <div class="over-card">
+        <p class="over-title" id="overTitle">Ready?</p>
+        <p class="over-sub" id="overSub">Match three or more of the same colour.</p>
+        <button class="over-btn" id="again" type="button">Play</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="g-tip" id="tip">Drag to aim · release to shoot</p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -115,6 +115,25 @@ const localGames: Game[] = [
     live: true,
   },
   {
+    slug: 'bubble-shooter',
+    title: 'Play Bubble Shooter',
+    seoTitle: 'Play Bubble Shooter Online — Free Bubble Pop Game, No Download',
+    description:
+      'Free bubble shooter in your browser. Aim, shoot, and pop three or more bubbles of the same colour. Clear the board before it reaches the bottom. No download, no account, works on phone and desktop.',
+    intro: 'Aim, release, pop. Match three of a colour and the whole cluster goes — plus anything floating below it. The board creeps down while you think, so think fast.',
+    blurb: 'Aim, shoot, pop three. Clear the board before it lands on you.',
+    frameWidth: 520,
+    embed: '/game/bubble-shooter/',
+    height: 780,
+    tags: ['puzzle', 'arcade', 'classic', 'casual'],
+    controls: [
+      { label: 'Aim', value: 'drag on the board' },
+      { label: 'Shoot', value: 'release to fire' },
+      { label: 'Score', value: '10 per bubble popped, 20 per bubble that drops' },
+    ],
+    live: true,
+  },
+  {
     slug: 'snake',
     title: 'Play Snake',
     seoTitle: 'Play Snake Online — Free, Full Screen, No Download',
