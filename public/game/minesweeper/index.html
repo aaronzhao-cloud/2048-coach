@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://2048-coach.pages.dev/games/minesweeper/">
-<title>Minesweeper</title>
+<title>Minesweeper — the cheeky version</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#faf8ef">
 <link rel="shortcut icon" href="/favicon.ico">
@@ -28,11 +28,16 @@
 
   <p class="g-tip" id="tip"></p>
 
+  <div class="bubble" id="bubble" hidden></div>
+
   <div class="over" id="over" hidden>
     <div class="over-card">
       <p class="over-title" id="overTitle">Boom</p>
       <p class="over-sub" id="overSub"></p>
-      <button class="over-btn" id="again" type="button">Play again</button>
+      <div class="over-acts">
+        <button class="over-btn" id="again" type="button">Play again</button>
+        <button class="over-btn ghost" id="blame" type="button">Blame the mine</button>
+      </div>
     </div>
   </div>
 </div>

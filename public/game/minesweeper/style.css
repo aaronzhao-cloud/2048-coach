@@ -188,3 +188,61 @@ body { display: flex; justify-content: center; align-items: center; }
   .g-face { width: 44px; height: 44px; font-size: 21px; }
   .levels button { padding: 7px 10px; font-size: 12.5px; }
 }
+/* —— 恶搞可爱层 —— */
+.cell.cute { font-size: 19px !important; line-height: 1; }
+
+.over-acts { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+.over-btn.ghost {
+  background: transparent;
+  border: 1.5px solid #e0d5c6;
+  color: #6f665c;
+  padding: 12px 20px;
+}
+
+.over-btn.ghost:active { background: #f4ece0; }
+
+.bubble {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 82%;
+  background: #fffdf8;
+  border: 1px solid #e6ddcf;
+  color: #4a4038;
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: center;
+  padding: 9px 15px;
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(80, 60, 40, 0.16);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.bubble[hidden] { display: none; }
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: #fffdf8;
+  border-right: 1px solid #e6ddcf;
+  border-bottom: 1px solid #e6ddcf;
+  transform: rotate(45deg);
+}
+
+.bubble.pop { animation: bpop 0.24s ease-out; }
+
+@keyframes bpop {
+  from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.94); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+.g-face { transition: transform 0.12s ease; }
+.g-face:active { transform: scale(0.9) rotate(-6deg); }

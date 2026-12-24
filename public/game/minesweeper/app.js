@@ -10,6 +10,8 @@ const el = {
   tip: document.getElementById('tip'),
   flagBtn: document.getElementById('flagBtn'),
   levels: document.getElementById('levels'),
+  bubble: document.getElementById('bubble'),
+  blame: document.getElementById('blame'),
 };
 
 let size = 9;
@@ -24,6 +26,44 @@ let seconds = 0;
 let flagMode = false;
 
 const NUM = ['', 'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8'];
+
+// 恶搞文案（无害吐槽风）
+const DEATH_TITLES = [
+  'Boom. Rude.',
+  'Well. That was a mine.',
+  'Kaboom, but make it embarrassing.',
+  'You found a mine. It found you first.',
+  'That square was taken.',
+  'Mine 1 — you 0.',
+  'A small explosion. A large lesson.',
+];
+const DEATH_SUBS = [
+  'Nothing hurt except your pride.',
+  'The board is fine. Are you?',
+  'Somebody has to find them. Statistically, you.',
+  'That was not a number.',
+  'Happens to everyone. Mostly you.',
+  'The mine would like to apologise. It will not.',
+];
+const WIN_TITLES = [
+  'Mines are unemployed.',
+  'Board cleared. No notes.',
+  'Flawless. Suspiciously flawless.',
+  'Every mine, flagged. Show-off.',
+  'The squares salute you.',
+];
+const BUBBLES = [
+  'Tapping me will not clear the board.',
+  'I believe in you. Mostly.',
+  'Flag responsibly.',
+  'That one? Probably fine.',
+  'Mines are just squares with secrets.',
+  'Fresh board. Same chaos.',
+  'No pressure. Just mines.',
+];
+const CUTE = ['🐣', '🍀', '⭐', '🐹', '🍭', '🌼', '☁️', '🐥'];
+
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
 function idx(x, y) {
   return y * size + x;
@@ -64,6 +104,7 @@ function layMines(safeIndex) {
   cells.forEach((c, i) => {
     if (c.mine) return;
     c.count = neighbors(i).filter((j) => cells[j].mine).length;
+    if (c.count === 0 && Math.random() < 0.22) c.cute = pick(CUTE);
   });
 }
 
@@ -94,6 +135,9 @@ function paint(btn, c) {
     } else if (c.count) {
       btn.classList.add(NUM[c.count]);
       btn.textContent = String(c.count);
+    } else if (c.cute) {
+      btn.classList.add('cute');
+      btn.textContent = c.cute;
     }
     return;
   }
@@ -130,6 +174,8 @@ function newGame() {
   el.time.textContent = '0';
   el.face.textContent = '🙂';
   el.over.hidden = true;
+  el.blame.textContent = 'Blame the mine';
+  el.bubble.hidden = true;
   el.tip.textContent = '';
   build();
   render();
@@ -177,6 +223,7 @@ function toggleFlag(i) {
   flags += c.flag ? 1 : -1;
   paint(el.board.children[i], c);
   setLeft();
+  if (!finished) el.face.textContent = flags >= mines ? '😅' : '🙂';
 }
 
 function lose(bombIndex) {
@@ -192,9 +239,10 @@ function lose(bombIndex) {
       el.board.children[i].textContent = '✕';
     }
   });
-  el.face.textContent = '😵';
-  el.overTitle.textContent = 'Boom';
-  el.overSub.textContent = 'That one was a mine. ' + opened + ' cells cleared.';
+  el.face.textContent = '😵‍💫';
+  el.overTitle.textContent = pick(DEATH_TITLES);
+  el.overSub.textContent = opened + ' cells cleared · ' + pick(DEATH_SUBS);
+  el.blame.hidden = false;
   el.over.hidden = false;
 }
 
@@ -210,8 +258,9 @@ function win() {
   flags = mines;
   setLeft();
   el.face.textContent = '😎';
-  el.overTitle.textContent = 'Cleared';
-  el.overSub.textContent = seconds + ' seconds · ' + mines + ' mines';
+  el.overTitle.textContent = pick(WIN_TITLES);
+  el.overSub.textContent = seconds + ' seconds · ' + mines + ' mines · zero regrets';
+  el.blame.hidden = true;
   el.over.hidden = false;
 }
 
@@ -270,7 +319,32 @@ el.levels.addEventListener('click', (e) => {
   newGame();
 });
 
-el.face.addEventListener('click', newGame);
+function say(text, ms = 2400) {
+  el.bubble.textContent = text;
+  el.bubble.hidden = false;
+  const box = document.querySelector('.g').getBoundingClientRect();
+  const face = el.face.getBoundingClientRect();
+  el.bubble.style.bottom = (box.height - (face.top - box.top) + 12) + 'px';
+  el.bubble.classList.remove('pop');
+  void el.bubble.offsetWidth;
+  el.bubble.classList.add('pop');
+  clearTimeout(say._t);
+  say._t = setTimeout(() => { el.bubble.hidden = true; }, ms);
+}
+
+el.face.addEventListener('click', () => {
+  newGame();
+  say(pick(BUBBLES));
+});
+
+el.blame.addEventListener('click', () => {
+  if (el.blame.textContent === 'Blame the mine') {
+    el.blame.textContent = 'Fine, play again';
+    el.overSub.textContent = 'The mine says: skill issue.';
+  } else {
+    newGame();
+  }
+});
 el.again.addEventListener('click', newGame);
 
 document.addEventListener('dblclick', (e) => e.preventDefault());
