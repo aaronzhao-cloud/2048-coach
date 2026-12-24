@@ -77,6 +77,25 @@ const localGames: Game[] = [
     live: true,
   },
   {
+    slug: 'space-waves',
+    title: 'Play Space Waves',
+    seoTitle: 'Play Space Waves Online — One-Tap Flying Game, Free',
+    description:
+      'A one-tap flying game: hold to rise, release to fall, and thread the gaps without touching the walls. Free in your browser, no download, plays great on a phone.',
+    intro: 'One finger, one rule: hold to rise, let go to fall. Thread every gap and see how far you get.',
+    blurb: 'Hold to rise, release to fall. Thread the gaps, dodge the walls.',
+    frameWidth: 520,
+    embed: '/game/spacewaves/',
+    height: 760,
+    tags: ['arcade', 'one-tap', 'reflex'],
+    controls: [
+      { label: 'Rise', value: 'hold anywhere on the screen' },
+      { label: 'Fall', value: 'release' },
+      { label: 'Space bar', value: 'hold to rise on desktop' },
+    ],
+    live: true,
+  },
+  {
     slug: 'minesweeper',
     title: 'Play Minesweeper',
     seoTitle: 'Play Minesweeper Online — Free, No Download, No Install',

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://2048-coach.pages.dev/games/space-waves/">
+<title>Space Waves</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#faf8ef">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <canvas id="cv"></canvas>
+
+  <div class="hud">
+    <div class="score"><b id="score">0</b><span>BEST <i id="best">0</i></span></div>
+  </div>
+
+  <div class="hint" id="hint">Hold to rise · release to fall</div>
+
+  <div class="over" id="over" hidden>
+    <div class="card">
+      <p class="t" id="overT">Crashed</p>
+      <p class="s" id="overS"></p>
+      <button id="again" type="button">Fly again</button>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
