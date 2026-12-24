@@ -24,6 +24,7 @@ let opened = 0;
 let timer = null;
 let seconds = 0;
 let flagMode = false;
+let shield = true; // 每局一次“踩雷不炸”的护盾
 
 const NUM = ['', 'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8'];
 
@@ -169,6 +170,7 @@ function newGame() {
   started = false;
   finished = false;
   flags = 0;
+  shield = true;
   opened = 0;
   seconds = 0;
   el.time.textContent = '0';
@@ -193,6 +195,16 @@ function openCell(i) {
   }
 
   if (c.mine) {
+    if (shield) {
+      shield = false;
+      c.flag = true;
+      flags += 1;
+      paint(el.board.children[i], c);
+      setLeft();
+      say('That was a mine. Not today — one free save used.', 3200);
+      el.face.textContent = '😮';
+      return;
+    }
     c.open = true;
     return lose(i);
   }
@@ -275,7 +287,7 @@ el.board.addEventListener('pointerdown', (e) => {
   pressTimer = window.setTimeout(() => {
     longPressed = true;
     toggleFlag(Number(btn.dataset.i));
-  }, 420);
+  }, 300);
 });
 
 function cancelPress() {
@@ -317,6 +329,7 @@ el.levels.addEventListener('click', (e) => {
   size = Number(btn.dataset.size);
   mines = Number(btn.dataset.mines);
   newGame();
+
 });
 
 function say(text, ms = 2400) {
@@ -350,3 +363,10 @@ el.again.addEventListener('click', newGame);
 document.addEventListener('dblclick', (e) => e.preventDefault());
 
 newGame();
+
+if (!localStorage.getItem('mines.hintSeen')) {
+  setTimeout(() => {
+    say('Tap a square to dig. Press and hold it to flag a mine.', 5200);
+    localStorage.setItem('mines.hintSeen', '1');
+  }, 700);
+}
