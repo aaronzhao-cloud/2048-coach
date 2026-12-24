@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://2048-coach.pages.dev/games/sudoku/">
+<title>Sudoku</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#faf8ef">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="g">
+  <header class="g-head">
+    <div class="g-stat"><span>Time</span><b id="time">0:00</b></div>
+    <div class="g-stat"><span>Best</span><b id="best">—</b></div>
+    <button class="g-new" id="new" type="button">New</button>
+  </header>
+
+  <div class="levels" id="levels">
+    <button class="lv on" data-lv="easy" type="button">Easy</button>
+    <button class="lv" data-lv="medium" type="button">Medium</button>
+    <button class="lv" data-lv="hard" type="button">Hard</button>
+  </div>
+
+  <div class="board" id="board">
+    <div class="grid" id="grid"></div>
+    <div class="over" id="over" hidden>
+      <div class="over-card">
+        <p class="over-title" id="overTitle">Ready?</p>
+        <p class="over-sub" id="overSub">Fill every row, column and box.</p>
+        <button class="over-btn" id="again" type="button">Play</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pad" id="pad"></div>
+
+  <div class="tools">
+    <button class="tool" id="undo" type="button">Undo</button>
+    <button class="tool" id="hint" type="button">Hint <span id="hints">3</span></button>
+    <button class="tool" id="erase" type="button">Erase</button>
+  </div>
+
+  <p class="g-tip" id="tip">Tap a cell, then tap a number</p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

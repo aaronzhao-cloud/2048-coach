@@ -134,6 +134,25 @@ const localGames: Game[] = [
     live: true,
   },
   {
+    slug: 'sudoku',
+    title: 'Play Sudoku',
+    seoTitle: 'Play Sudoku Online — Free Classic Puzzle, Three Levels, No Download',
+    description:
+      'Free sudoku in your browser with easy, medium and hard boards. Every puzzle has exactly one solution. Fill the grid, check for clashes, use a hint if you get stuck. No download, no account, works on phone and desktop.',
+    intro: 'Nine rows, nine columns, nine boxes. No repeats anywhere. Pick a cell, tap a number, and the board tells you the moment something clashes.',
+    blurb: 'Fill every row, column and box. Three levels, one solution each.',
+    frameWidth: 520,
+    embed: '/game/sudoku/',
+    height: 760,
+    tags: ['puzzle', 'logic', 'classic', 'casual'],
+    controls: [
+      { label: 'Pick', value: 'tap a cell' },
+      { label: 'Fill', value: 'tap a number, or type 1-9' },
+      { label: 'Fix', value: 'Erase, Undo, or spend one of three hints' },
+    ],
+    live: true,
+  },
+  {
     slug: 'snake',
     title: 'Play Snake',
     seoTitle: 'Play Snake Online — Free, Full Screen, No Download',
